@@ -121,12 +121,12 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
   .menu-btn,.mobile-nav{display:none!important}
 }
 
-/* 手機版底部固定「加入 LINE」 */
+/* 手機版底部固定按鈕：左「加入 LINE」、右「我要回饋」 */
 .sticky-line{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 20px calc(12px + env(safe-area-inset-bottom));
-  background:rgba(248,240,232,.97);border-top:2px solid var(--deep);
+  position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(248,240,232,.97);border-top:2px solid var(--deep);display:flex;gap:10px;
 }
-.sticky-line .btn{width:100%}
+.sticky-line .btn{flex:1 1 0;min-width:0;width:auto;padding:0 8px}
 @media (min-width:768px){.sticky-line{display:none}body{padding-bottom:0}}
 
 /* 區塊之間的波浪邊（放在下一個區塊的最上方） */
@@ -146,8 +146,14 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
   align-self:flex-end;background:var(--mine);border-radius:30px 30px 8px 30px;
   font-size:clamp(21px,4vw,26px);padding:12px 24px;
 }
-.hero .sub{font-size:clamp(18px,2.6vw,21px);max-width:34em}
-.hero .line2{font-family:var(--font-title);font-weight:700;font-size:clamp(21px,3.4vw,28px);color:var(--brand);margin:1.1em 0 1.4em;line-height:1.5}
+/* 第一屏文字區：三層，由上到下 → 說明（小）→ 主訊息（大）→ 行動（按鈕＋一行小字） */
+.hero .sub{font-size:clamp(17px,2.4vw,19px);line-height:1.7;margin:0 0 14px}
+.hero .line2{font-family:var(--font-title);font-weight:900;font-size:clamp(22px,6.4vw,34px);line-height:1.4;color:var(--deep);margin:0 0 24px}
+@media (min-width:768px){.hero .line2{font-size:clamp(23px,3.2vw,34px)}} /* 平板以上文字欄變窄，字級跟著縮，避免「讓這句關心不再只是擔心。」被拆開 */
+.hero .nb{display:inline-block}
+.hero .blk{display:block}
+.hero .cta-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:16px;font-weight:700;line-height:1.5;color:var(--deep)}
+.hero .cta-note svg{flex:none;width:22px;height:22px}
 .hero-art{position:relative;padding:4% 0}
 .hero-art .blob{
   position:absolute;inset:0 -3% 0 -3%;background:var(--cream-dark);
@@ -166,10 +172,12 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 
 /* ===== 第 2 屏：痛點 — 散落在桌上的日常 ===== */
 .pain{
-  position:relative;background-color:var(--cream-dark);padding:84px 0 96px;
+  position:relative;background-color:var(--cream-dark);padding:52px 0 52px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='3' cy='3' r='1.4' fill='%23385020' fill-opacity='.14'/%3E%3C/svg%3E");
 }
-.pain-head{max-width:720px;margin-bottom:46px}
+.pain-head{margin-bottom:46px}
+.pain-head h2{text-wrap:wrap}
+.pain-head h2 .nb{display:inline-block}
 .pain-head .tag{margin-bottom:16px;transform:rotate(-2deg)}
 /* 手機：改成左右滑動（一次看一張、露出下一張），避免頁面太長 */
 .pain-board{
@@ -180,7 +188,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 .pain-board:focus-visible{outline-offset:-3px}
 .swipe-hint{margin:0 0 -6px;font-size:15px;font-weight:700;color:var(--deep)}
 @media (max-width:767px){
-  .pain{padding:44px 0 34px}
+  .pain{padding:30px 0 24px}
   .pain-head{margin-bottom:12px}
   .pain-head .tag{margin-bottom:10px;font-size:15px;padding:7px 12px}
   .pain-head h2{font-size:23px;margin-bottom:.3em}
@@ -212,7 +220,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 .pain-note{margin-top:24px;font-size:16px;opacity:.9;max-width:36em}
 /* 平板：5 張一排，左右滑動 */
 @media (min-width:768px){
-  .pain{padding:64px 0 56px}
+  .pain{padding:44px 0 36px}
   .pain-head{margin-bottom:20px}
 }
 /* 寬螢幕（≥1180px）：5 張並排，不需要滑動 */
@@ -228,8 +236,8 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 
 
 /* ===== 第 3 屏：源起（#story）— 一封寫給你的信 ===== */
-.story{position:relative;padding:92px 0 84px;background:var(--cream)}
-.story-grid{display:grid;gap:40px;align-items:start}
+.story{position:relative;padding:40px 0 32px;background:var(--cream)}
+.story-grid{display:grid;gap:28px;align-items:start}
 .arch-wrap{position:relative;max-width:430px;justify-self:center;width:100%}
 .arch{
   aspect-ratio:1/1;border:2px solid var(--deep);border-radius:48px 48px 48px 120px;overflow:hidden;background:var(--paper);transform:rotate(-2deg);
@@ -248,7 +256,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 .letter blockquote::before{
   content:"\201C";position:absolute;left:-2px;top:-6px;font:900 72px/1 var(--font-title);color:var(--orange);opacity:.9;pointer-events:none;
 }
-.letter blockquote{padding-top:44px}
+.letter blockquote{padding-top:36px;margin-bottom:1.1em}
 .letter details summary{
   list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5em;min-height:54px;padding:0 28px;
   border-radius:24px;background:var(--btn);color:#fff;font-weight:700;border:2px solid var(--btn);
@@ -272,7 +280,12 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 }
 
 /* ===== 第 4 屏：解法 — 點選卡關點，一次只看一個解法（避免頁面太長） ===== */
-.solve{background:#FCF8F2;padding:64px 0 72px}
+.demo{background:var(--cream);padding:44px 0 52px}
+.demo .section-head{margin-bottom:28px}
+.demo-frame{margin:0 auto;max-width:840px;border:2px solid var(--deep);border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:6px 6px 0 rgba(56,80,32,.18)}
+.demo-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#EAF1E6}
+.demo-note{max-width:840px;margin:14px auto 0;padding:0 4px;font-size:15px;opacity:.75}
+.solve{background:#FCF8F2;padding:40px 0 44px}
 .section-head{max-width:760px;margin-bottom:26px}
 .section-head .kicker{margin-bottom:14px}
 .solve-tabs{display:grid;gap:14px}
@@ -287,23 +300,46 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 .panel .was span{font-size:14px;font-weight:700;display:block;opacity:.85;line-height:1.4}
 .panel .now{background:#fff;border:2px solid #DCE8C8;border-radius:24px;overflow:hidden;display:grid}
 .panel figure{margin:0;background:#F6F0E4;aspect-ratio:16/10;overflow:hidden}
-.panel figure>img{width:100%;height:100%;object-fit:cover}
-.panel figure.contain>img{object-fit:contain;padding:8px}
+.panel figure picture{display:block;width:100%;height:100%}
+.panel figure img{width:100%;height:100%;object-fit:cover}
+.panel figure.contain img{object-fit:contain;padding:0}
 .panel .txt{padding:16px 20px 20px}
 .panel h3{font-size:21px;margin-bottom:.3em}
 .panel p{margin:0}
 .compose-orders{display:flex;align-items:center;justify-content:center;gap:6%;height:100%;padding:14px}
 .compose-orders img{width:42%;height:auto!important;object-fit:contain}
 @media (min-width:768px){
-  .solve{padding:80px 0 88px}
+  .solve{padding:48px 0 52px}
   .solve-tabs{grid-template-columns:300px 1fr;gap:28px;align-items:start}
   .tablist{flex-direction:column;overflow:visible;margin:0;padding:0}
   .tab{white-space:normal;text-align:left;border-radius:20px;padding:14px 18px;font-size:17px}
   .panel .now{grid-template-columns:1fr 1.1fr}
-  .panel figure{aspect-ratio:auto;min-height:300px}
+  .panel figure{aspect-ratio:auto;height:300px;min-height:0}
   .panel .txt{align-self:center;padding:20px 24px}
 }
 
+/* 手機版（<768px）：縮小卡關點說明區與操作影片，減少捲動長度 */
+@media (max-width:767px){
+  .story{padding:32px 0 24px}
+  .solve{padding:30px 0 32px}
+  .solve .section-head{margin-bottom:14px}
+  .solve .section-head h2{font-size:23px}
+  .solve .section-head p{font-size:15px;line-height:1.55}
+  .tablist{gap:8px;padding:2px 20px 6px}
+  .tab{min-height:40px;padding:0 14px;font-size:15px}
+  .panel .now{border-radius:18px}
+  .panel figure{aspect-ratio:auto;height:168px;width:100%}
+  .panel figure img{object-fit:contain}
+  .panel .txt{padding:12px 16px 14px}
+  .panel h3{font-size:18px;margin-bottom:.2em}
+  .panel .txt p{font-size:15px;line-height:1.55}
+  .demo{padding:30px 0 34px}
+  .demo .section-head{margin-bottom:14px}
+  .demo .section-head h2{font-size:22px}
+  .demo .section-head p{font-size:15px;line-height:1.55}
+  .demo-frame{border-radius:16px;box-shadow:3px 3px 0 rgba(56,80,32,.18)}
+  .demo-note{font-size:13px;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -320,7 +356,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
       <a href="#features">功能介紹</a>
       <a href="contact.html">聯絡我們</a>
     </nav>
-    <a class="btn header-cta js-line" data-loc="header" href="#">加入 LINE</a>
+    <a class="btn header-cta js-feedback" data-loc="header" href="#">我要回饋</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="開啟選單">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -342,9 +378,11 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
         <div class="bubble reveal pop in"><h1 id="hero-title">「今天藥吃了嗎？血壓量了嗎？」</h1></div>
         <div class="bubble reply reveal pop in" style="--d:.5s;--o:right bottom" aria-hidden="true">有啦<span>.</span><span>.</span><span>.</span></div>
       </div>
-      <p class="sub">不管是問家人，還是問自己，答案常常都是「有啦」，其實自己也記不清楚。</p>
-      <p class="line2">陪你久久，讓這句關心不再只是<span class="mark">擔心</span>。</p>
+      <!-- 每個 span 是一個語意段落，換行只會發生在段落之間，不會把詞拆開 -->
+      <p class="sub"><span class="nb">不管是問家人，還是問自己，</span><wbr><span class="nb">答案常常都是「有啦」，</span><wbr><span class="nb">其實自己也記不清楚。</span></p>
+      <p class="line2"><span class="blk">陪你久久，</span><span class="blk">讓這句關心不再只是擔心。</span></p>
       <a class="btn js-line" data-loc="hero" href="#">加入 LINE，全家一起照顧</a>
+      <p class="cta-note"><svg viewBox="0 0 24 24" fill="none" stroke="#587830" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E4ECD2" stroke="none"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>不用下載新 App，在 LINE 上就能用。</p>
     </div>
     <div class="hero-art">
       <div class="blob" aria-hidden="true"></div>
@@ -362,7 +400,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
   <div class="wrap">
     <div class="pain-head reveal">
       <span class="tag">你是不是也這樣</span>
-      <h2 id="pain-title">關心自己和家人的健康，最難的不是生病，<span class="mark">是日常</span>。</h2>
+      <h2 id="pain-title"><span class="nb">關心自己和家人的健康，</span><wbr><span class="nb">最難的不是生病，<span class="mark">是日常</span>。</span></h2>
     </div>
 
     <p class="swipe-hint" aria-hidden="true">左右滑動，看 5 個日常 →</p>
@@ -510,8 +548,10 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
         <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
           <p class="was"><span>你可能遇到</span>量了血壓寫在紙上，寫了三天就忘了。</p>
           <div class="now">
-            <figure class="contain"><img src="images/solution-record.webp" width="800" height="800" loading="lazy"
-              alt="LINE 訊息畫面：綠色藥罐與打勾圖示，標題「用藥打卡完成」，下方標示為示範記錄"></figure>
+            <figure><picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/scene-record-still.webp">
+              <img src="images/scene-record.webp?v=2" data-anim="images/scene-record.webp?v=2" data-still="images/scene-record-still.webp" width="960" height="720" loading="lazy"
+              alt="爺爺手上拿著血壓紀錄卡、手臂綁著血壓計，一臉疑惑（動畫）"></picture></figure>
             <div class="txt">
               <h3>點一下就打完卡</h3>
               <p>點「用藥打卡」一鍵完成；<br>點「每日記錄」，一頁填完要追蹤的項目。</p>
@@ -523,8 +563,10 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
         <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
           <p class="was"><span>你可能遇到</span>三個月一次的回診，等想起來已經過了。</p>
           <div class="now">
-            <figure><img src="images/solution-reminder.webp" width="1000" height="750" loading="lazy"
-              alt="爺爺開心地指著手機上的回診日期，孫女在旁高興；上方圓框裡爸爸和媽媽也收到回診提醒（日期為示範）"></figure>
+            <figure><picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/scene-visit-reminder-still.webp">
+              <img src="images/scene-visit-reminder.webp?v=2" data-anim="images/scene-visit-reminder.webp?v=2" data-still="images/scene-visit-reminder-still.webp" width="960" height="720" loading="lazy"
+              alt="爺爺設好回診日期，爸媽的手機同時收到提醒（動畫，日期為示範）"></picture></figure>
             <div class="txt">
               <h3>全家一起收到提醒</h3>
               <p>回診前 LINE 通知提醒全家。</p>
@@ -536,8 +578,10 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
         <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
           <p class="was"><span>你可能遇到</span>醫師問最近血壓怎樣，只能說還好吧。</p>
           <div class="now">
-            <figure><img src="images/solution-summary.webp" width="1000" height="750" loading="lazy"
-              alt="診間裡爺爺開心地向醫師出示手機上的 LINE 健康儀表板，畫面有血壓、服藥與回診日期（內容為示範）"></figure>
+            <figure><picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/scene-show-summary-still.webp">
+              <img src="images/scene-show-summary.webp?v=2" data-anim="images/scene-show-summary.webp?v=2" data-still="images/scene-show-summary-still.webp" width="960" height="720" loading="lazy"
+              alt="爺爺把手機上的健康儀表板給醫師看（動畫，內容為示範）"></picture></figure>
             <div class="txt">
               <h3>看診時把近況說清楚</h3>
               <p>就診摘要，看診時用手機出示，或看診前列印出來。</p>
@@ -549,8 +593,10 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
         <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
           <p class="was"><span>你可能遇到</span>人在外地，只能每天打電話問。</p>
           <div class="now">
-            <figure><img src="images/solution-family.webp" width="1200" height="675" loading="lazy"
-              alt="四格插畫：爺爺在 LINE 上點確認，爸爸、媽媽和孫女的手機同時收到「爺爺已服藥」"></figure>
+            <figure class="contain"><picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/scene-sync-notify-still.webp">
+              <img src="images/scene-sync-notify.webp?v=2" data-anim="images/scene-sync-notify.webp?v=2" data-still="images/scene-sync-notify-still.webp" width="960" height="540" loading="lazy"
+              alt="爺爺打卡後，爸媽與孫女的手機同時亮起，收到「爺爺已服藥」（動畫）"></picture></figure>
             <div class="txt">
               <h3>同一個照護家庭，一起看</h3>
               <p>同一個照護家庭共看記錄、共收提醒，家人也可以幫忙代記。</p>
@@ -580,10 +626,29 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 </section>
 
 
+<!-- ===== 第 5 屏：實際操作看看（#demo）— 解法之後，回答「真的用起來是什麼感覺？」。影片按下播放才載入 ===== -->
+<section class="demo" id="demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag kicker">實際操作</span>
+      <h2 id="demo-title">1 分鐘，看怎麼用</h2>
+      <p>從第一次使用、每日記錄，到回診與健康摘要，用 LINE 一路點下去。</p>
+    </div>
+    <figure class="demo-frame reveal">
+      <video controls preload="none" playsinline poster="images/demo-poster.webp" width="1280" height="720"
+             aria-label="陪你久久操作示範影片，約 1 分鐘">
+        <source src="videos/demo.mp4" type="video/mp4">
+        你的瀏覽器無法播放影片，可以<a href="videos/demo.mp4">直接下載觀看</a>。
+      </video>
+    </figure>
+    <p class="demo-note">畫面數值為示意。</p>
+  </div>
+</section>
+
 </main>
 
 <!-- 手機版底部固定按鈕 -->
-<div class="sticky-line"><a class="btn js-line" data-loc="sticky" href="#">加入 LINE</a></div>
+<div class="sticky-line"><a class="btn js-line" data-loc="sticky" href="#">加入 LINE</a><a class="btn btn-ghost js-feedback" data-loc="sticky" href="#">我要回饋</a></div>
 
 <!-- 電腦版「加入 LINE」QR Code 彈窗 -->
 <dialog id="qr-dialog" aria-labelledby="qr-title" style="border:2px solid var(--deep);border-radius:28px;padding:28px;max-width:360px;text-align:center;color:var(--deep);background:#fff">
@@ -610,6 +675,7 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
    ============================================================ */
 var CONFIG = {
   LINE_URL: "https://lin.ee/pgEDr9J",   // LINE 加好友網址（短網址不可加參數）
+  FEEDBACK_URL: "https://docs.google.com/forms/d/e/1FAIpQLScHIhmaHRWmK6oGy7AJTZgj_7tIo7kkcbxltK5Th4PvhKX3gw/viewform?usp=header",  // 回饋表單（Google 表單）
   GA4_ID: "【待填：GA4 ID】"              // 填入後，使用者按「同意」才會載入 GA4
 };
 
@@ -652,6 +718,12 @@ function track(name, params){ if (gaReady) gtag("event", name, params || {}); }
   document.getElementById("qr-close").onclick = function(){ dlg.close(); };
   dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 })();
+
+/* ---------- 我要回饋：開啟 Google 表單（新分頁） ---------- */
+document.querySelectorAll(".js-feedback").forEach(function(a){
+  a.href = CONFIG.FEEDBACK_URL; a.target = "_blank"; a.rel = "noopener";
+  a.addEventListener("click", function(){ track("feedback_click", { location: a.getAttribute("data-loc") }); });
+});
 
 /* ---------- 手機選單收合 ---------- */
 (function(){
@@ -705,6 +777,19 @@ function track(name, params){ if (gaReady) gtag("event", name, params || {}); }
       panels[k].hidden = !on;
     });
     if (focus) tabs[i].focus();
+    replay(panels[i]);
+  }
+  /* 動畫每次播完停 0.3 秒後重播（用程式重播，不依賴瀏覽器的循環設定）；切到別的分頁就停止 */
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null;
+  function restart(im){ im.src = im.dataset.still; void im.offsetWidth; im.src = im.dataset.anim; }
+  function replay(panel){
+    clearInterval(timer);
+    if (still) return;
+    var im = panel.querySelector("img[data-anim]");
+    if (!im) return;
+    restart(im);
+    timer = setInterval(function(){ if (!document.hidden) restart(im); }, 3300);
   }
   tabs.forEach(function(t, i){
     t.addEventListener("click", function(){ show(i); });
