@@ -128,6 +128,13 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 .sticky-line .btn{flex:1 1 0;min-width:0;width:auto;padding:0 8px}
 @media (min-width:768px){.sticky-line{display:none}body{padding-bottom:0}}
 
+/* 桌機浮動「加入 LINE」：右下角，沒有動畫；平板以上才顯示（手機已有底部固定列） */
+.float-line{display:none}
+@media (min-width:768px){
+  .float-line.on{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:fixed;right:24px;bottom:24px;z-index:45;width:50px;height:50px;min-height:0;padding:0;border-radius:16px;box-shadow:0 0 0 3px var(--cream);font-size:12px;line-height:1}
+  .float-line svg{width:24px;height:24px}
+}
+
 /* 區塊之間的波浪邊（放在下一個區塊的最上方） */
 .wave{position:absolute;left:0;width:100%;height:44px;top:-43px;display:block;pointer-events:none}
 
@@ -317,6 +324,9 @@ section{scroll-margin-top:calc(var(--head-h) + 12px)}
 
 <!-- 手機版底部固定按鈕 -->
 <div class="sticky-line"><a class="btn js-line" data-loc="sticky" href="#">加入 LINE</a><a class="btn btn-ghost js-feedback" data-loc="sticky" href="#">我要回饋</a></div>
+
+<!-- 桌機浮動按鈕：首頁在捲過第一屏後才顯示，聯絡我們頁一直顯示 -->
+<a class="btn float-line js-line on" data-loc="floating" href="#" aria-label="加入 LINE" title="加入 LINE"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C8.8 4 3 8.8 3 14.8c0 3.6 2 6.7 5.1 8.7-.2 1.8-.9 3.6-2.4 5.2 2.9-.2 5.4-1.5 7.2-3 1 .2 2 .3 3.1.3 7.2 0 13-4.8 13-10.8S23.2 4 16 4z" fill="#fff"/><circle cx="10.5" cy="14.8" r="1.700" fill="#587830"/><circle cx="16" cy="14.8" r="1.700" fill="#587830"/><circle cx="21.5" cy="14.8" r="1.700" fill="#587830"/></svg><span>LINE</span></a>
 
 <!-- 電腦版「加入 LINE」QR Code 彈窗 -->
 <dialog id="qr-dialog" aria-labelledby="qr-title" style="border:2px solid var(--deep);border-radius:28px;padding:28px;max-width:360px;text-align:center;color:var(--deep);background:#fff">
